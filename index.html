@@ -85,12 +85,19 @@
       .hero {
         position: relative;
         display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: 1fr 1fr;
         align-items: center;
-        gap: 52px;
-        min-height: 525px;
-        padding: 80px 0 88px;
+        column-gap: 40px;
+        row-gap: 36px;
+        min-height: auto;
+        padding: 30px 0 76px;
         overflow: hidden;
+      }
+
+      .hero-gallery {
+        grid-column: 1 / -1;
+        width: min(100%, 820px);
+        justify-self: center;
       }
 
       .hero-copy {
@@ -152,24 +159,22 @@
         height: 18px;
       }
 
-      .hero-gallery {
-        display: grid;
-        gap: 14px;
-      }
-
-      .hero-gallery img {
+      .hero-photo,
+      .location-photo {
         display: block;
         width: 100%;
         border-radius: 8px;
-        object-fit: cover;
       }
 
       .location-photo {
         aspect-ratio: 1.85;
+        object-fit: contain;
       }
 
       .hero-photo {
-        aspect-ratio: 1.48;
+        height: auto;
+        aspect-ratio: 1498 / 1012;
+        object-fit: cover;
       }
 
       .section-rule {
@@ -407,9 +412,9 @@
 
         .hero {
           grid-template-columns: 1fr;
-          gap: 36px;
+          gap: 28px;
           min-height: auto;
-          padding: 68px 0 60px;
+          padding: 22px 0 60px;
         }
 
         h1 {
@@ -417,7 +422,7 @@
         }
 
         .hero-gallery {
-          margin: 0 8px;
+          width: 100%;
         }
 
         .schedule-section {
@@ -525,6 +530,14 @@
 
     <main>
       <section class="hero page-shell" aria-labelledby="page-title">
+        <div class="hero-gallery">
+          <img
+            class="hero-photo"
+            src="wedding_pic.jpg"
+            alt="The couple sitting together beside the river"
+            fetchpriority="high"
+          >
+        </div>
         <div class="hero-copy">
           <p class="eyebrow">A little gathering, a lot to celebrate</p>
           <h1 id="page-title">April<br>24</h1>
@@ -542,19 +555,11 @@
             Camp Lotus, CA
           </a>
         </div>
-        <div class="hero-gallery" aria-label="Wedding location and couple photos">
-          <img
-            class="location-photo"
-            src="wedding_location.png"
-            alt="Map showing Camp Lotus on the South Fork American River, marked by a red arrow"
-          >
-          <img
-            class="hero-photo"
-            src="wedding_pic.jpg"
-            alt="The couple sitting together beside the river"
-            fetchpriority="high"
-          >
-        </div>
+        <img
+          class="location-photo"
+          src="wedding_location.png"
+          alt="Map showing Camp Lotus on the South Fork American River, marked by a red arrow"
+        >
       </section>
 
       <section class="schedule-section page-shell" id="schedule" aria-labelledby="schedule-title">
