@@ -383,6 +383,67 @@
         background: #fff;
       }
 
+      .things-section {
+        padding: 64px 0 76px;
+        border-top: 1px solid var(--line);
+      }
+
+      .things-intro {
+        max-width: 670px;
+        margin: -12px 0 40px;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      .things-category + .things-category {
+        margin-top: 48px;
+      }
+
+      .things-category-title {
+        margin: 0 0 20px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.7rem, 3vw, 2.25rem);
+        font-weight: 400;
+      }
+
+      .activity-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .activity-card {
+        padding: 22px;
+        border: 1px solid var(--line);
+        background: var(--white);
+      }
+
+      .activity-card h4 {
+        margin: 0 0 14px;
+        color: var(--green-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.28rem;
+        font-weight: 400;
+        line-height: 1.25;
+      }
+
+      .activity-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.65;
+      }
+
+      .activity-card p + p {
+        margin-top: 10px;
+      }
+
+      .activity-card strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
       .site-footer {
         padding: 20px 0 28px;
         border-top: 1px solid var(--line);
@@ -400,9 +461,14 @@
 
         .site-header {
           min-height: 70px;
+          flex-wrap: wrap;
+          gap: 12px;
+          padding: 12px 0;
         }
 
         .site-nav {
+          flex-wrap: wrap;
+          justify-content: flex-end;
           gap: 16px;
         }
 
@@ -459,7 +525,8 @@
         }
 
         .faq-section,
-        .registry-section {
+        .registry-section,
+        .things-section {
           padding: 48px 0 58px;
         }
 
@@ -478,6 +545,19 @@
         .registry-qr {
           justify-items: start;
           text-align: left;
+        }
+
+        .activity-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .things-category + .things-category {
+          margin-top: 38px;
+        }
+
+        .activity-card {
+          padding: 19px;
         }
       }
 
@@ -525,6 +605,7 @@
         <a href="#games">Lawn games</a>
         <a href="#questions">Q&amp;A</a>
         <a href="#registry">Registry</a>
+        <a href="#things-to-do">Things to do</a>
       </nav>
     </header>
 
@@ -674,6 +755,176 @@
             <figcaption>Scan to open the registry</figcaption>
           </figure>
         </div>
+      </section>
+
+      <section class="things-section page-shell" id="things-to-do" aria-labelledby="things-title">
+        <div class="section-rule">For our out-of-town guests</div>
+        <h2 class="section-heading" id="things-title">Things to do for those traveling in for the wedding</h2>
+        <p class="things-intro">A few ideas for exploring Sacramento and the surrounding region in April. Drive times, hours, trail access, and tour schedules can change, so check current details with each destination before heading out.</p>
+
+        <section class="things-category" aria-labelledby="zoos-title">
+          <h3 class="things-category-title" id="zoos-title">Zoos</h3>
+          <div class="activity-grid">
+            <article class="activity-card">
+              <h4>Sacramento Zoo (William Land Park)</h4>
+              <p><strong>Location &amp; drive:</strong> In William Land Park, about 10–15 minutes from downtown Sacramento.</p>
+              <p><strong>April &amp; atmosphere:</strong> Spring weather is ideal for shaded, tree-lined paths. See exotic mammals, reptiles, and birds in a compact, historic layout.</p>
+              <p><strong>Hours &amp; access:</strong> Typically open daily, 9:00 AM–4:00 PM; entry usually closes by 3:00 PM. Advance online ticket reservations are required.</p>
+              <p><strong>Walking:</strong> A gentle 1–2 miles of easy strolling; pair it with a picnic in William Land Park or a visit to nearby Fairytale Town.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Folsom City Zoo Sanctuary</h4>
+              <p><strong>Location &amp; drive:</strong> Folsom, roughly 30 minutes northeast of Sacramento via US-50.</p>
+              <p><strong>About:</strong> An animal sanctuary and safe haven for rescued exotic and domestic animals that cannot survive in the wild, including bears, cougars, monkeys, and wolves.</p>
+              <p><strong>Hours &amp; access:</strong> Thursday–Sunday, 10:00 AM–4:00 PM; last admission at 3:30 PM. General admission is approximately $10.</p>
+              <p><strong>Visit:</strong> Allow 1–2 hours to explore. Pair it with a short walk around nearby Lake Natoma or Folsom Lake.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="things-category" aria-labelledby="museums-title">
+          <h3 class="things-category-title" id="museums-title">Museums</h3>
+          <div class="activity-grid">
+            <article class="activity-card">
+              <h4>SMUD Museum of Science and Curiosity</h4>
+              <p><strong>Location:</strong> Along the Sacramento River near Old Sacramento.</p>
+              <p><strong>Focus:</strong> Interactive science, technology, engineering, arts, and math learning.</p>
+              <p><strong>For kids:</strong> Toddler Zone for children 5 and under; Nature Detectives and Water Challenge hands-on exhibits with live educational animals; Building Sacramento structural play area; and family-friendly immersive space shows in the UC Davis Multiverse Theater.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Crocker Art Museum</h4>
+              <p><strong>Location:</strong> Downtown Sacramento, near the Capitol and Southside Park.</p>
+              <p><strong>Focus:</strong> Fine art collections ranging from historic California art to international masterpieces.</p>
+              <p><strong>For kids:</strong> Tot Land, an artist-designed interactive play and sensory zone; family programs such as Wee Wednesday, Baby Loves Art, and weekend studio workshops; plus scavenger hunts and gallery adventures for ages 5 and up.</p>
+            </article>
+            <article class="activity-card">
+              <h4>California State Railroad Museum</h4>
+              <p><strong>Location:</strong> Old Sacramento State Historic Park.</p>
+              <p><strong>Focus:</strong> The history of railroading in North America and its impact on California.</p>
+              <p><strong>For kids:</strong> Climb aboard restored passenger, dining, and sleeping cars and steam engines; see the 3,300-square-foot operating model train layout and vintage toy trains in Small Wonders; try the Junior Ranger guide and badge; or look for historic weekend excursion train rides along the Sacramento River in spring and summer.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="things-category" aria-labelledby="birding-title">
+          <h3 class="things-category-title" id="birding-title">Birding</h3>
+          <div class="activity-grid">
+            <article class="activity-card">
+              <h4>Cosumnes River Preserve &amp; Sacramento River Delta</h4>
+              <p><strong>Location &amp; drive:</strong> About 25–40 minutes (20–30 miles) south of Sacramento.</p>
+              <p><strong>April birding:</strong> Mild spring weather coincides with active migration. Look for arriving songbirds such as Tree Swallows, Western Bluebirds, and warblers; Swainson’s Hawks arrive to breed; and resident egrets, herons, Black-necked Stilts, and American Avocets are active in wetlands and riparian forests. Wintering Sandhill Cranes and Ross’s Geese have generally moved north by April.</p>
+              <p><strong>Walking:</strong> Flat, easy loops totaling 3–5 miles through marshland boardwalks and oak groves.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="things-category" aria-labelledby="nearby-hikes-title">
+          <h3 class="things-category-title" id="nearby-hikes-title">Hiking close to Sacramento (within 1 hour)</h3>
+          <div class="activity-grid">
+            <article class="activity-card">
+              <h4>Ancil Hoffman Park — Riverside Nature &amp; Recreation Area</h4>
+              <p><strong>Location &amp; drive:</strong> Carmichael, roughly 25 minutes northeast of downtown Sacramento along the American River.</p>
+              <p><strong>April:</strong> This 396-acre park features valley oak woodlands and river habitats, with mild temperatures, wildflowers, and active wildlife including wild turkeys, deer, and nesting birds.</p>
+              <p><strong>Hours &amp; access:</strong> Park open daily, sunrise to sunset; vehicle parking fee typically $8. The Effie Yeaw Nature Center is open Tuesday–Sunday, 9:00 AM–5:00 PM; admission is free, donations welcome.</p>
+              <p><strong>Walking &amp; highlights:</strong> Flat, gentle trails for a 2–4 mile stroll to the American River, plus an interpretive center, rescued animals, a reconstructed Maidu cultural village, and access to the paved Jedediah Smith Memorial Trail.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Auburn State Recreation Area — Sierra Foothills</h4>
+              <p><strong>Location &amp; drive:</strong> About 42 minutes (36 miles) via I-80 E.</p>
+              <p><strong>April:</strong> At about 1,000 feet elevation, late April is generally mild, with average highs around 66–73°F (19–23°C). Look for poppies, lupines, and paintbrush across the grasslands and canyon slopes; the American River forks run high and clear from snowmelt.</p>
+              <p><strong>Walking:</strong> Quarry Road Trail follows the river canyon for about 5.6 moderate, scenic miles. Training Hill Loop is a challenging 4.5-mile workout with views of the river forks and Auburn-Foresthill Bridge.</p>
+              <p><strong>Also:</strong> Mountain biking opportunities are available in the recreation area.</p>
+            </article>
+            <article class="activity-card">
+              <h4>UC Davis Arboretum &amp; Putah Creek</h4>
+              <p><strong>Location &amp; drive:</strong> Davis, about 20 minutes (15 miles) west of Sacramento.</p>
+              <p><strong>April:</strong> Enjoy spring weather in the 70s°F and peak bloom among the arboretum’s extensive plant collections.</p>
+              <p><strong>Walking:</strong> The flat Arboretum Waterway Loop is a landscaped 3.5–5 mile walk past gardens, redwoods, and local waterfowl.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="things-category" aria-labelledby="day-trips-title">
+          <h3 class="things-category-title" id="day-trips-title">Hiking and day trips (within about 3 hours)</h3>
+          <div class="activity-grid">
+            <article class="activity-card">
+              <h4>Calaveras Big Trees State Park</h4>
+              <p><strong>Location &amp; drive:</strong> About 1 hour 55 minutes (97 miles) via CA-49 and CA-4 E; home to giant sequoias.</p>
+              <p><strong>April conditions:</strong> At 4,000–5,000 feet, April is shoulder season. Daytime temperatures are often in the upper 40s to 50s°F, and late rain, snow showers, or chilly winds are possible.</p>
+              <p><strong>Hours &amp; access:</strong> Park open daily, sunrise to sunset; Visitor Center open 10:00 AM–5:00 PM. The North Grove is accessible early in spring; the Walter Smith Parkway to the South Grove may remain closed from snow until mid-to-late April.</p>
+              <p><strong>Hiking:</strong> If the road is open, combine the South Grove Trail and Agassiz Tree spur for a moderate 4.5–5 mile loop. If snow remains, consider the North Grove Trail and nearby Arnold Rim Trail network.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Natural Bridges Trail</h4>
+              <p><strong>Location:</strong> Near Vallecito and Parrotts Ferry Road.</p>
+              <p><strong>Hiking:</strong> About 2.5 miles round trip through oak woodlands and spring wildflowers to limestone tunnels carved by Coyote Creek.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Moaning Cavern</h4>
+              <p><strong>Location &amp; drive:</strong> Near Vallecito, about 1 hour 45 minutes (75 miles) from Sacramento.</p>
+              <p><strong>April hours &amp; tours:</strong> Thursday–Monday, 10:00 AM–4:00 PM; closed Tuesday and Wednesday. The Spiral Tour visits California’s largest single cave chamber by staircase; an advanced rappelling and expedition tour is also offered.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Table Mountain</h4>
+              <p><strong>Location &amp; drive:</strong> Near Jamestown and Sonora, about 1 hour 30 minutes from Sacramento.</p>
+              <p><strong>Why April:</strong> The flat-topped mesas are known for spring displays of California poppies, goldfields, and lupines.</p>
+              <p><strong>Trail note:</strong> Wear sturdy footwear; terrain is rocky and completely unshaded.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Point Reyes National Seashore</h4>
+              <p><strong>Location &amp; drive:</strong> About 2 hours 15 minutes (115 miles) west via I-80 W and CA-1 S.</p>
+              <p><strong>April:</strong> Coastal days average around 60°F, with brisk breezes and occasional morning fog; late-April rainfall is generally lower. Look for coastal wildflowers along Chimney Rock and Tomales Point, and late-season northbound gray whale migration.</p>
+              <p><strong>Hiking:</strong> Abbott’s Lagoon with the coast loop offers an easy-to-moderate 4.5–5 mile route over footbridges, dunes, and flowered bluffs. Chimney Rock is another spring wildflower walk.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Sonoma Coast State Park &amp; Bodega Bay</h4>
+              <p><strong>Location &amp; drive:</strong> About 2 hours 6 minutes (111 miles) via I-80 W and CA-12 W.</p>
+              <p><strong>April:</strong> Coastal highs average around 61°F and lows around 48°F, with brisk breezes and morning fog that often clears by midday. Look for spring blooms, northbound gray whales, and fewer crowds than in summer.</p>
+              <p><strong>Hours &amp; hiking:</strong> Open daily, sunrise to sunset. The Bodega Head and Salmon Creek trails can be combined for about 4.7 miles, or explore the scenic Kortum Trail between Wright’s Beach and Blind Beach.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Castle Crags State Park</h4>
+              <p><strong>Location &amp; drive:</strong> Shasta-Cascade foothills, about 2 hours 45 minutes (170 miles) north via I-5.</p>
+              <p><strong>April:</strong> Lower elevations may be pleasant, while upper mountain areas can still have snow.</p>
+              <p><strong>Hiking:</strong> Castle Crags Dome Trail is a strenuous, roughly 5-mile out-and-back with granite spire views above the Sacramento River.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Pinnacles National Park</h4>
+              <p><strong>Location &amp; drive:</strong> East Entrance, about 2 hours 45 minutes (155 miles) south via I-5 and CA-25.</p>
+              <p><strong>April:</strong> Pleasant spring temperatures arrive before summer heat. Keep an eye out for soaring California Condors.</p>
+              <p><strong>Hiking:</strong> Combine Bear Gulch Cave to Reservoir Loop with part of the Rim Trail for a fascinating 4.5-mile route through talus caves, rock formations, and chaparral.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Lake Tahoe</h4>
+              <p><strong>Location &amp; drive:</strong> South Lake Tahoe is about 1 hour 54 minutes (100 miles) via US-50 E.</p>
+              <p><strong>April conditions:</strong> Lake-level daytime temperatures average in the low-to-mid 50s°F. This is a shoulder season: shaded, higher, and north-facing trails often retain snow, slush, or mud, and high-elevation Forest Service gates usually remain closed until May.</p>
+              <p><strong>Trail options:</strong> Consider lower-elevation, paved, or exposed shoreline routes such as the Tahoe East Shore Trail or lower Rubicon Trail near the lake. Check local trail reports before heading up.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Lake Berryessa — Stebbins Cold Canyon &amp; Blue Ridge</h4>
+              <p><strong>Location &amp; drive:</strong> About 1 hour 15 minutes (55 miles) via I-80 W and CA-128 W.</p>
+              <p><strong>April:</strong> Spring is a lovely time in the inner Coast Ranges, with comfortable temperatures before summer heat. Expect green hillsides and blooming coastal brush; conditions can be cool and windy.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Mount Diablo State Park</h4>
+              <p><strong>Location &amp; drive:</strong> About 1 hour 25 minutes (75 miles) to the East Bay hills.</p>
+              <p><strong>April:</strong> Warm, clear spring days bring lush grass and wildflowers to the inner bay hills.</p>
+              <p><strong>Hiking:</strong> Combine Summit and Rock City trails for a challenging 4–5 mile loop, with views that can stretch to the Sierra on clear days.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Black Chasm Cavern</h4>
+              <p><strong>Location &amp; drive:</strong> Pine Grove, about 1 hour 15 minutes (55 miles) via CA-16 E and CA-49 S.</p>
+              <p><strong>April hours &amp; tours:</strong> Open daily, 10:00 AM–4:00 PM. Guided 50-minute walking tours explore delicate helictite crystal formations at this National Natural Landmark.</p>
+              <p><strong>Access:</strong> Includes walkways and stairs and is not wheelchair accessible. A possible pairing when visiting Amador County or heading toward Arnold.</p>
+            </article>
+            <article class="activity-card">
+              <h4>Mercer Caverns</h4>
+              <p><strong>Location &amp; drive:</strong> Murphys, about 1 hour 50 minutes (85 miles) from Sacramento.</p>
+              <p><strong>April hours &amp; tours:</strong> Thursday–Monday, 10:00 AM–4:00 PM; closed Tuesday and Wednesday. A 45-minute guided tour features stalactites, stalagmites, and aragonite frostwork.</p>
+              <p><strong>Nearby:</strong> Pair with a visit to downtown Murphys for wine tasting or dining.</p>
+            </article>
+          </div>
+        </section>
       </section>
     </main>
 
