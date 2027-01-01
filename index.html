@@ -1,1 +1,525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f1e8">
+    <meta
+      name="description"
+      content="Join us at Camp Lotus, California, on April 24 for an afternoon of good food, lawn games, and celebration."
+    >
+    <title>April 24 at Camp Lotus</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f5f1e8;
+        --ink: #263b31;
+        --muted: #68766b;
+        --green: #425d49;
+        --green-dark: #304a3a;
+        --sage: #dce3d6;
+        --coral: #c96e52;
+        --line: #d9ded3;
+        --white: #fffdf8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page-shell {
+        width: min(1160px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 82px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .wordmark {
+        color: var(--green-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.08rem;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .site-nav {
+        display: flex;
+        gap: 30px;
+      }
+
+      .site-nav a {
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-decoration: none;
+        transition: color 160ms ease;
+      }
+
+      .site-nav a:hover,
+      .site-nav a:focus-visible {
+        color: var(--coral);
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 52px;
+        min-height: 525px;
+        padding: 80px 0 88px;
+        overflow: hidden;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--coral);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.19em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+      }
+
+      h1 {
+        max-width: 600px;
+        margin-bottom: 20px;
+        font-size: clamp(4rem, 8vw, 7.25rem);
+        letter-spacing: -0.065em;
+        line-height: 0.94;
+      }
+
+      .hero-subtitle {
+        margin-bottom: 30px;
+        color: var(--muted);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.25rem, 2vw, 1.65rem);
+      }
+
+      .venue-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--green-dark);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+
+      .venue-link svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+      }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-height: 350px;
+        place-items: center;
+        border-radius: 48% 48% 8px 8px;
+        background:
+          radial-gradient(circle at 72% 25%, #f6d89c 0 9%, transparent 9.5%),
+          linear-gradient(180deg, #dce8dd 0%, #e9e4c8 62%, #b7c6a9 62.2%, #a7b99b 100%);
+        overflow: hidden;
+      }
+
+      .hero-art::before,
+      .hero-art::after {
+        position: absolute;
+        right: -8%;
+        bottom: -24%;
+        left: -8%;
+        height: 68%;
+        border-radius: 50% 50% 0 0;
+        content: "";
+      }
+
+      .hero-art::before {
+        transform: translate(-22%, -8%) rotate(-8deg);
+        background: #849d7e;
+      }
+
+      .hero-art::after {
+        transform: translate(24%, 4%) rotate(8deg);
+        background: #607d66;
+      }
+
+      .art-river {
+        position: absolute;
+        z-index: 1;
+        right: 28%;
+        bottom: 0;
+        width: 24%;
+        height: 44%;
+        border-radius: 50% 50% 0 0;
+        transform: rotate(-14deg);
+        background: #c4d8cf;
+        clip-path: polygon(44% 0, 70% 0, 100% 100%, 0 100%);
+      }
+
+      .art-caption {
+        position: absolute;
+        z-index: 2;
+        right: 22px;
+        bottom: 19px;
+        margin: 0;
+        color: var(--white);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 0.9rem;
+        font-style: italic;
+        letter-spacing: 0.04em;
+      }
+
+      .section-rule {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 28px;
+        color: var(--coral);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .section-rule::after {
+        width: 48px;
+        height: 1px;
+        background: var(--coral);
+        content: "";
+      }
+
+      .schedule-section {
+        padding: 48px 0 76px;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-heading {
+        margin-bottom: 32px;
+        font-size: clamp(2.3rem, 4vw, 3.5rem);
+        letter-spacing: -0.045em;
+        line-height: 1.05;
+      }
+
+      .schedule {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 1px solid var(--line);
+        background: var(--white);
+      }
+
+      .schedule-item {
+        min-height: 150px;
+        padding: 25px 28px;
+      }
+
+      .schedule-item + .schedule-item {
+        border-left: 1px solid var(--line);
+      }
+
+      .schedule-time {
+        display: block;
+        margin-bottom: 15px;
+        color: var(--coral);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.8rem;
+        font-variant-numeric: lining-nums;
+      }
+
+      .schedule-label {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.2rem;
+      }
+
+      .games-section {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: center;
+        gap: 64px;
+        padding: 68px 0 84px;
+        border-top: 1px solid var(--line);
+      }
+
+      .games-section .section-heading {
+        margin-bottom: 12px;
+      }
+
+      .games-intro {
+        max-width: 360px;
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      .games-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .game-card {
+        display: flex;
+        min-height: 150px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 20px;
+        border: 1px solid var(--line);
+        background: var(--white);
+      }
+
+      .game-card svg {
+        width: 42px;
+        height: 42px;
+        color: var(--green);
+      }
+
+      .game-card h3 {
+        margin: 20px 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.25rem;
+        font-weight: 400;
+      }
+
+      .site-footer {
+        padding: 20px 0 28px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 760px) {
+        .page-shell {
+          width: min(100% - 36px, 560px);
+        }
+
+        .site-header {
+          min-height: 70px;
+        }
+
+        .site-nav {
+          gap: 16px;
+        }
+
+        .site-nav a {
+          font-size: 0.76rem;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 36px;
+          min-height: auto;
+          padding: 68px 0 60px;
+        }
+
+        h1 {
+          font-size: clamp(4rem, 16vw, 6rem);
+        }
+
+        .hero-art {
+          min-height: 300px;
+          margin: 0 8px;
+        }
+
+        .schedule-section {
+          padding: 40px 0 58px;
+        }
+
+        .schedule {
+          grid-template-columns: 1fr;
+        }
+
+        .schedule-item {
+          display: flex;
+          min-height: 0;
+          align-items: baseline;
+          gap: 20px;
+          padding: 20px;
+        }
+
+        .schedule-item + .schedule-item {
+          border-top: 1px solid var(--line);
+          border-left: 0;
+        }
+
+        .schedule-time {
+          width: 92px;
+          flex: none;
+          margin-bottom: 0;
+        }
+
+        .games-section {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          padding: 52px 0 64px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .wordmark {
+          font-size: 0.9rem;
+        }
+
+        .site-nav {
+          gap: 12px;
+        }
+
+        .site-nav a {
+          font-size: 0.7rem;
+        }
+
+        .games-list {
+          gap: 10px;
+        }
+
+        .game-card {
+          min-height: 132px;
+          padding: 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header page-shell">
+      <a class="wordmark" href="#" aria-label="Camp Lotus wedding home">Camp Lotus</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#schedule">The day</a>
+        <a href="#games">Lawn games</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero page-shell" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A little gathering, a lot to celebrate</p>
+          <h1 id="page-title">April<br>24</h1>
+          <p class="hero-subtitle">Come celebrate with us at Camp Lotus.</p>
+          <a
+            class="venue-link"
+            href="https://maps.google.com/?q=Camp+Lotus,+CA"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="12" cy="10" r="2.3" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+            Camp Lotus, CA
+          </a>
+        </div>
+        <div class="hero-art" role="img" aria-label="Illustration of a sunny afternoon among green hills">
+          <div class="art-river"></div>
+          <p class="art-caption">Meet us outdoors</p>
+        </div>
+      </section>
+
+      <section class="schedule-section page-shell" id="schedule" aria-labelledby="schedule-title">
+        <div class="section-rule">The good stuff</div>
+        <h2 class="section-heading" id="schedule-title">A day to enjoy</h2>
+        <div class="schedule">
+          <article class="schedule-item">
+            <time class="schedule-time">3:00 pm</time>
+            <p class="schedule-label">Festivities kick off</p>
+          </article>
+          <article class="schedule-item">
+            <time class="schedule-time">3:30 pm</time>
+            <p class="schedule-label">Food</p>
+          </article>
+          <article class="schedule-item">
+            <time class="schedule-time">5:30 pm</time>
+            <p class="schedule-label">Desserts</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="games-section page-shell" id="games" aria-labelledby="games-title">
+        <div>
+          <div class="section-rule">Take it outside</div>
+          <h2 class="section-heading" id="games-title">Lawn games</h2>
+          <p class="games-intro">A little friendly competition is part of the fun. We’ll have these ready to play.</p>
+        </div>
+        <div class="games-list">
+          <article class="game-card">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M13 37h22v5H13zM15 30h18v5H15zM17 23h14v5H17zM19 16h10v5H19zM21 9h6v5h-6z" fill="currentColor"/>
+              <path d="M15 32h18M17 25h14M19 18h10M22 9v5M26 16v5M22 23v5M26 30v5M22 37v5" stroke="#fffdf8" stroke-width="1.3"/>
+            </svg>
+            <h3>Jenga</h3>
+          </article>
+          <article class="game-card">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="m11 19 23-6 5 20-23 6-5-20Z" fill="currentColor"/>
+              <path d="m14 21 17-4 3 12-17 4-3-12Z" fill="#fffdf8"/>
+              <circle cx="23" cy="26" r="2" fill="currentColor"/>
+              <path d="M8 13h6M34 8h6M9 34h3" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+            </svg>
+            <h3>Corn Hole</h3>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-shell">April 24 · Camp Lotus, California</div>
+    </footer>
+  </body>
+</html>
 
