@@ -152,21 +152,24 @@
         height: 18px;
       }
 
-      .hero-art {
-        position: relative;
-        min-height: 350px;
-        border-radius: 48% 48% 8px 8px;
-        overflow: hidden;
+      .hero-gallery {
+        display: grid;
+        gap: 14px;
+      }
+
+      .hero-gallery img {
+        display: block;
+        width: 100%;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+
+      .location-photo {
+        aspect-ratio: 1.85;
       }
 
       .hero-photo {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        min-height: 350px;
-        object-fit: cover;
-        object-position: center;
+        aspect-ratio: 1.48;
       }
 
       .section-rule {
@@ -413,13 +416,8 @@
           font-size: clamp(4rem, 16vw, 6rem);
         }
 
-        .hero-art {
-          min-height: 300px;
+        .hero-gallery {
           margin: 0 8px;
-        }
-
-        .hero-photo {
-          min-height: 300px;
         }
 
         .schedule-section {
@@ -544,7 +542,12 @@
             Camp Lotus, CA
           </a>
         </div>
-        <div class="hero-art">
+        <div class="hero-gallery" aria-label="Wedding location and couple photos">
+          <img
+            class="location-photo"
+            src="wedding_location.png"
+            alt="Map showing Camp Lotus on the South Fork American River, marked by a red arrow"
+          >
           <img
             class="hero-photo"
             src="wedding_pic.jpg"
