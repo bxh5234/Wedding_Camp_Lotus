@@ -3,291 +3,288 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f3ef">
-  <meta name="description" content="The professional resume and portfolio of Bradin Heimbach.">
-  <title>Bradin Heimbach — Resume</title>
+  <meta name="theme-color" content="#f6f4ec">
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Join us at Camp Lotus on April 24 for an easygoing day of food, dessert, and lawn games.">
+  <title>April 24 at Camp Lotus</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f4f3ef;
-      --surface: #fffefa;
-      --ink: #1d2925;
-      --muted: #64716b;
-      --line: #dedfd8;
-      --accent: #28644e;
-      --accent-soft: #e4eee8;
+      --paper: #f6f4ec;
+      --card: #fffefa;
+      --ink: #243b32;
+      --muted: #68766d;
+      --green: #315d49;
+      --green-dark: #244637;
+      --green-pale: #e8eee5;
+      --orange: #d78355;
+      --line: #dcded3;
       --serif: Georgia, "Times New Roman", serif;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
-    a { color: inherit; }
-    .page { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--line); }
-    .wordmark { font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-    .nav { display: flex; gap: 27px; align-items: center; color: var(--muted); font-size: .85rem; }
-    .nav a { text-decoration: none; }
-    .nav a:hover, .contact a:hover { color: var(--accent); }
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 64px; align-items: end; padding: 88px 0 78px; }
-    .eyebrow { margin: 0 0 15px; color: var(--accent); font-size: .76rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
-    h1 { max-width: 760px; margin: 0; font: 500 clamp(3.4rem, 8vw, 6.8rem)/.98 var(--serif); letter-spacing: -.055em; }
-    .intro { max-width: 660px; margin: 27px 0 0; color: var(--muted); font-size: 1.08rem; }
-    .hero-aside { padding: 18px 0 4px 20px; border-left: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
-    .hero-aside p { margin: 0 0 12px; }
-    .hero-aside strong { display: block; color: var(--ink); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
-    .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; padding: 0 0 90px; }
-    .sidebar { padding-top: 6px; }
-    .sidebar-inner { position: sticky; top: 28px; }
-    .sidebar-label { margin: 0 0 13px; color: var(--muted); font-size: .7rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
-    .contact { display: grid; gap: 9px; font-size: .86rem; }
-    .contact a { color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
-    .side-rule { height: 1px; margin: 27px 0; background: var(--line); }
-    .content { min-width: 0; }
-    .section { padding: 0 0 43px; margin: 0 0 41px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
-    .section:last-child { margin-bottom: 0; border: 0; }
-    .section-heading { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; margin-bottom: 23px; }
-    h2 { margin: 0; font: 500 2rem/1.2 var(--serif); letter-spacing: -.025em; }
-    .section-count { color: var(--muted); font-size: .75rem; }
-    .entry { display: grid; grid-template-columns: minmax(130px, 175px) minmax(0, 1fr); gap: 25px; padding: 20px 0; border-top: 1px solid var(--line); }
-    .entry:first-of-type { border-top: 0; padding-top: 0; }
-    .date { color: var(--muted); font-size: .8rem; }
-    .date span { display: block; }
-    h3 { margin: 0; font-size: 1rem; line-height: 1.4; }
-    .subhead { margin: 3px 0 9px; color: var(--accent); font-size: .86rem; }
-    .entry p, .summary-copy { margin: 0; color: var(--muted); font-size: .91rem; }
-    .entry ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: .91rem; }
-    .entry li { margin: 5px 0; }
-    .placeholder { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: .82em; }
-    .skills { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
-    .skill { padding: 6px 11px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .81rem; }
-    footer { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0 35px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
-    .print-link { border: 0; padding: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
-    @media (max-width: 720px) {
-      .page { width: min(100% - 34px, 560px); }
-      .topbar { padding: 20px 0; }
-      .nav { gap: 14px; font-size: .78rem; }
-      .nav a:nth-child(2) { display: none; }
-      .hero { grid-template-columns: 1fr; gap: 27px; padding: 62px 0 48px; }
-      .hero-aside { display: flex; gap: 28px; padding: 0; border: 0; }
-      .layout { grid-template-columns: 1fr; gap: 42px; }
-      .sidebar-inner { position: static; }
-      .contact { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-      .side-rule, .sidebar-label { display: none; }
-      .entry { grid-template-columns: 1fr; gap: 7px; }
-      .date span { display: inline; }
-      .date span + span::before { content: " · "; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
     }
-    @media print {
-      :root { --paper: #fff; --surface: #fff; }
-      body { background: white; font-size: 10pt; }
-      .page { width: 100%; }
-      .topbar, .nav, .print-link { display: none; }
-      .hero { padding: 10px 0 28px; grid-template-columns: 1fr 170px; gap: 30px; }
-      h1 { font-size: 44pt; }
-      .layout { grid-template-columns: 170px 1fr; gap: 30px; padding-bottom: 0; }
-      .sidebar-inner { position: static; }
-      .section { padding-bottom: 20px; margin-bottom: 20px; }
-      .entry { padding: 11px 0; }
-      a { text-decoration: none; }
-      footer { padding-bottom: 0; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    .page { width: min(1100px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 78px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green-dark);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .brand-mark { color: var(--orange); font-size: 1.2rem; }
+    .nav { display: flex; gap: 28px; color: var(--muted); font-size: .85rem; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--green); }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 70px;
+      align-items: center;
+      min-height: 510px;
+      padding: 75px 8%;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 12% 95%, rgba(194, 210, 183, .38) 0 18%, transparent 18.3%),
+        radial-gradient(ellipse at 91% 7%, rgba(215, 131, 85, .12) 0 20%, transparent 20.3%),
+        var(--green-pale);
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      z-index: 0;
+      border: 1px solid rgba(49, 93, 73, .18);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .hero::before { width: 380px; height: 380px; right: -140px; bottom: -245px; }
+    .hero::after { width: 300px; height: 300px; right: -100px; bottom: -205px; }
+    .hero-copy, .date-card { position: relative; z-index: 1; }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--green);
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      font: 500 clamp(3.7rem, 8vw, 6.3rem)/.98 var(--serif);
+      letter-spacing: -.06em;
+    }
+    h1 em { color: var(--green); font-weight: 500; }
+    .intro { max-width: 430px; margin: 24px 0 0; color: var(--muted); font-size: 1.02rem; }
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 28px;
+      color: var(--green-dark);
+      font-size: .84rem;
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+    }
+    .date-card {
+      padding: 28px 25px 26px;
+      border: 1px solid rgba(49, 93, 73, .23);
+      background: rgba(255, 254, 250, .78);
+      text-align: center;
+    }
+    .date-card-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: .68rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .date-number {
+      display: block;
+      margin: 2px 0 -7px;
+      color: var(--green-dark);
+      font: 500 7rem/.98 var(--serif);
+      letter-spacing: -.08em;
+    }
+    .date-month {
+      color: var(--green);
+      font-size: .86rem;
+      font-weight: 750;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .date-rule { width: 34px; height: 1px; margin: 20px auto 16px; background: var(--orange); }
+    .date-place { margin: 0; font: 1.2rem var(--serif); }
+    .date-state { margin: 2px 0 0; color: var(--muted); font-size: .82rem; }
+    .section { padding: 76px 8%; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
+    .section-heading { display: flex; justify-content: space-between; gap: 22px; align-items: end; margin-bottom: 28px; }
+    .section-kicker { margin: 0 0 5px; color: var(--green); font-size: .69rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 0; font: 500 clamp(2.2rem, 4vw, 3.2rem)/1.1 var(--serif); letter-spacing: -.04em; }
+    .section-note { max-width: 270px; margin: 0 0 3px; color: var(--muted); font-size: .88rem; }
+    .schedule { border-top: 1px solid var(--line); }
+    .schedule-item {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 24px;
+      align-items: baseline;
+      padding: 21px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .schedule time { color: var(--green); font-size: .82rem; font-weight: 750; letter-spacing: .04em; }
+    .schedule h3 { margin: 0; font: 1.35rem var(--serif); }
+    .games {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(280px, 1fr);
+      gap: 50px;
+      align-items: center;
+      padding: 52px;
+      background: var(--green-dark);
+      color: #fffefa;
+    }
+    .games .section-kicker { color: #d7ad8e; }
+    .games p { max-width: 380px; margin: 15px 0 0; color: #d8e0d9; font-size: .92rem; }
+    .game-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .game {
+      display: grid;
+      min-height: 118px;
+      place-items: center;
+      padding: 18px 12px;
+      border: 1px solid rgba(255, 254, 250, .3);
+      font: 1.35rem var(--serif);
+      text-align: center;
+    }
+    .game-symbol { display: block; margin-bottom: 4px; color: #e2b997; font: 1.25rem var(--sans); }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 25px 0 34px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    footer a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    @media (max-width: 720px) {
+      .page { width: min(100% - 32px, 560px); }
+      .topbar { min-height: 68px; }
+      .nav { gap: 16px; font-size: .78rem; }
+      .hero { grid-template-columns: 1fr; gap: 36px; min-height: auto; padding: 58px 8% 46px; }
+      h1 { font-size: clamp(3.7rem, 15vw, 5.2rem); }
+      .date-card { width: min(100%, 310px); justify-self: center; }
+      .section { padding: 58px 5%; }
+      .section-heading { display: block; }
+      .section-note { margin-top: 12px; }
+      .schedule-item { grid-template-columns: 108px minmax(0, 1fr); gap: 14px; }
+      .schedule h3 { font-size: 1.2rem; }
+      .games { grid-template-columns: 1fr; gap: 28px; padding: 34px 7%; }
+      footer { flex-direction: column; gap: 6px; }
+    }
+    @media (max-width: 390px) {
+      .brand { gap: 6px; font-size: .68rem; }
+      .nav { gap: 11px; font-size: .72rem; }
+      .schedule-item { grid-template-columns: 1fr; gap: 3px; }
+      .game-list { grid-template-columns: 1fr; }
+      .game { min-height: 92px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
   <div class="page">
     <header class="topbar">
-      <a class="wordmark" href="#top" style="text-decoration:none">Bradin Heimbach</a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span> A day at Camp Lotus</a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="#schedule">The day</a>
+        <a href="#games">Lawn games</a>
+        <a href="#location">Location</a>
       </nav>
     </header>
 
     <main id="top">
-      <section class="hero" aria-labelledby="name">
-        <div>
-          <p class="eyebrow">Resume · 2026</p>
-          <h1 id="name">Bradin<br>Heimbach</h1>
-          <p class="intro">Mechanical engineer with a wide range of experience in the design of mechanical and electrical systems. In my current role leading designers (USA &amp; Serbia), I verify component integration &amp; design, system/assembly documentation, compliance with regulatory standards, and maintain variant management for the interior systems on the Siemens Venture platform. With design experience in passenger coaches, electric motors, electrical cabinets, armored vehicles, and an upbringing around heavy machinery, I’ve developed a unique skillset in system design.</p>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Save the date · April 24</p>
+          <h1 id="page-title">Let's<br>celebrate<br><em>together.</em></h1>
+          <p class="intro">An easygoing day of good food, sweet treats, and lawn games. We can't wait to celebrate with you.</p>
+          <a class="hero-link" href="#schedule">See the day's plans <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-aside">
-          <p><strong>Based in</strong><span>Sacramento, California</span></p>
-          <p><strong>Open to</strong><span>Mechanical Engineering Roles</span></p>
+        <aside class="date-card" aria-label="Wedding date and location">
+          <p class="date-card-label">Save the date</p>
+          <span class="date-number">24</span>
+          <span class="date-month">April</span>
+          <div class="date-rule"></div>
+          <p class="date-place">Camp Lotus</p>
+          <p class="date-state">California</p>
+        </aside>
+      </section>
+
+      <section class="section" id="schedule" aria-labelledby="schedule-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Good things ahead</p>
+            <h2 id="schedule-title">Here's the plan</h2>
+          </div>
+          <p class="section-note">Come ready to relax, eat well, and enjoy the day together.</p>
+        </div>
+        <div class="schedule">
+          <article class="schedule-item">
+            <time>3:00 pm</time>
+            <h3>Reception &amp; festivities begin</h3>
+          </article>
+          <article class="schedule-item">
+            <time>3:30 pm</time>
+            <h3>Food</h3>
+          </article>
+          <article class="schedule-item">
+            <time>5:30 pm</time>
+            <h3>Desserts</h3>
+          </article>
         </div>
       </section>
 
-      <div class="layout">
-        <aside class="sidebar" id="contact">
-          <div class="sidebar-inner">
-            <p class="sidebar-label">Get in touch</p>
-            <div class="contact">
-              <a href="mailto:bxheimbach@gmail.com">bxheimbach@gmail.com</a>
-              <a href="https://www.linkedin.com/in/bradin-heimbach-204aa1105/" aria-label="LinkedIn profile">LinkedIn profile</a>
-              <a href="https://github.com/">GitHub profile</a>
-            </div>
-            <div class="side-rule"></div>
+      <section class="section" id="games" aria-labelledby="games-title">
+        <div class="games">
+          <div>
+            <p class="section-kicker">A little friendly competition</p>
+            <h2 id="games-title">Lawn games</h2>
+            <p>Take a break, gather your crew, and have a little fun. These games will be ready to play:</p>
           </div>
-        </aside>
-
-        <div class="content">
-          <section class="section" id="experience">
-            <div class="section-heading"><h2>Experience</h2><span class="section-count">01 — Work history</span></div>
-            <article class="entry">
-              <div class="date"><span>2023/12/31 – Current</span><span>Sacramento, United States</span></div>
-              <div>
-                <h3>Component Design Engineering Lead</h3>
-                <p class="subhead">Siemens Mobility</p>
-                <ul>
-                  <li>Technical commodity owner for honeycomb/composite panels, responsible for mechanical utilization and structural performance within vehicle interiors and module designs.</li>
-                  <li>Supported First Article Inspection (FAI) with honeycomb vendors.</li>
-                  <li>Supported design-to-cost initiatives, including luggage tower optimization for buildability, material utilization, and cost—achieving approximately $1.2 million in savings below the Amtrak ICT project budget.</li>
-                  <li>Directed component designers in the US and Serbia through design, integration, and manufacturing release of single-level passenger coach interior systems aligned with PRIIA, fire safety and toxicity, ADA, and customer requirements.</li>
-                  <li>Developed work instructions for an ADA-compliant Toilet System module to improve buildability and repeatability and provide clearer assembly guidance for design-for-manufacturing improvements.</li>
-                  <li>Supported bid development for the North American passenger rail market across multiple vendors, ensuring technical and legal compliance.</li>
-                </ul>
-              </div>
-            </article>
-            <article class="entry">
-              <div class="date"><span>2021/01/03 – 2023/12/28</span><span>Sacramento, United States</span></div>
-              <div>
-                <h3>Component Design Engineer</h3>
-                <p class="subhead">Siemens Mobility</p>
-                <ul>
-                  <li>Executed design packages to meet industry standards and customer specifications and generated assembly bills of material for Venture platform passenger-coach system builds.</li>
-                  <li>Managed complex 3D assemblies in PTC Creo and PDMLink, applying design for manufacturing (DFM) and design to cost (DTC) across a range of materials to reduce non-conformance costs (NCCs).</li>
-                  <li>Reviewed and implemented changes driven by customer orders, vendor deviation requests, system-integration challenges, and efforts to simplify systems while improving maintenance and operational access.</li>
-                  <li>Collaborated with multidisciplinary teams across concurrent projects from conceptual design through manufacturing and revenue service.</li>
-                  <li>Designed coach underframe cable and conduit supports, cable routing, ducting, and rack integration; supported interior systems including luggage racks and towers, flooring and supports, paneling, and lighting.</li>
-                </ul>
-              </div>
-            </article>
-            <article class="entry">
-              <div class="date"><span>2019/07/01 – 2021/01/01</span><span>Norwood, United States</span></div>
-              <div>
-                <h3>ELDP (Engineering Leadership Program)</h3>
-                <p class="subhead">Siemens Large Drives Applications</p>
-                <ul>
-                  <li>Led a mechanical project investigating rotor manufacturing cost reductions through new designs, accounting for interference, rotational stress and deflection, and rotordynamic performance; identified approximately $230,000 in annual savings.</li>
-                  <li>Used ANSYS Fluent for rotor design and torsional-strength analysis in collaboration with the electrical team.</li>
-                  <li>Led standardization of anti-friction bearing bracket assemblies across applications and motor frames, reducing annual cost and product-maintenance expenses by $411,000.</li>
-                  <li>Automated rotordynamic report generation in VBA to evaluate rotor, support, and foundation natural frequencies, avoid excessive vibration, and maintain separation from critical speeds.</li>
-                  <li>Designed and tested enclosures for open-cooling-cycle motors to attenuate aerodynamic and mechanical noise; supported order processing and customer technical inquiries.</li>
-                </ul>
-              </div>
-            </article>
-            <article class="entry">
-              <div class="date"><span>2020/02/21 – 2020/07/17</span><span>Nuremberg, Germany</span></div>
-              <div>
-                <h3>ELDP (Engineering Leadership Program)</h3>
-                <p class="subhead">Siemens Large Drives Applications</p>
-                <ul>
-                  <li>Developed a consistent approach to analyzing ball and roller bearings for U.S. and IEC markets to prevent overloading and fatigue failure.</li>
-                  <li>Investigated high-thrust bearing design capabilities to better understand heat loss, wear, and fatigue during operation.</li>
-                </ul>
-              </div>
-            </article>
-            <article class="entry">
-              <div class="date"><span>2018/08/09 – 2018/12/31</span><span>Atlanta, United States</span></div>
-              <div>
-                <h3>ELDP (Engineering Leadership Program)</h3>
-                <p class="subhead">Siemens Mobility</p>
-                <ul>
-                  <li>Identified potential fatigue-failure points in electrical enclosures using ANSYS Structural simulations.</li>
-                  <li>Designed and updated electrical enclosures using GD&amp;T and ISO specifications to improve robustness and mitigate fatigue failure.</li>
-                  <li>Investigated fine-particulate ingress in electrical cabinets to help prevent equipment failures.</li>
-                </ul>
-              </div>
-            </article>
-            <article class="entry">
-              <div class="date"><span>2018/04/20 – 2018/05/25</span><span>State College, United States</span></div>
-              <div>
-                <h3>University Research Assistant</h3>
-                <p class="subhead">Steady Thermal Aero Research Turbine Lab</p>
-                <ul>
-                  <li>Assisted graduate and PhD students with layout and assembly of a pressure-control system to adjust flow rates and monitor pressure loss in a research gas turbine engine's secondary flow path.</li>
-                  <li>Supported equipment and material selection to optimize laboratory system performance.</li>
-                  <li>Assisted with assembly of an additively manufactured heat-transfer monitoring apparatus.</li>
-                </ul>
-              </div>
-            </article>
-            <article class="entry">
-              <div class="date"><span>2017/05/15 – 2017/08/18</span><span>York, United States</span></div>
-              <div>
-                <h3>Mobility Engineering Internship</h3>
-                <p class="subhead">BAE Systems</p>
-                <ul>
-                  <li>Supported Armored-Multipurpose Vehicle (AMPV) prototype builds as liaison between manufacturing, operations, and engineering, maintaining project schedules and eliminating vehicle discrepancies and defects.</li>
-                  <li>Performed audits to assess vehicle completion and build quality and developed status reports identifying missing components and incomplete installations.</li>
-                  <li>Established daily vehicle integration objectives based on build order and priority while coordinating with floor supervisors to maintain assembly progression.</li>
-                  <li>Modified and corrected faulty, non-functional, or inoperable components under new design specifications and submitted revision orders to improve designs, reduce cost, and simplify over-constrained designs.</li>
-                  <li>Provided daily vehicle status updates to program management to track customer delivery dates.</li>
-                </ul>
-              </div>
-            </article>
-            <article class="entry">
-              <div class="date"><span>2015/05/18 – 2016/08/19</span><span>Towanda, United States</span></div>
-              <div>
-                <h3>Component Design Engineering Lead</h3>
-                <p class="subhead">PennDOT</p>
-                <ul>
-                  <li>Reviewed state roadways and half of the roadway drainage installations in Bradford County, Pennsylvania, in collaboration with a colleague across two summer internships.</li>
-                  <li>Worked under minimal supervision and planned weekly schedules independently.</li>
-                  <li>Assisted other teams as needed to ensure surveying was completed before the end of each summer.</li>
-                </ul>
-              </div>
-            </article>
-            <article class="entry">
-              <div class="date"><span>2002/08/30 – 2016/12/08</span><span>Windfall, United States</span></div>
-              <div>
-                <h3>Laborer</h3>
-                <p class="subhead">Family Farm</p>
-                <ul>
-                  <li>Performed repairs and maintenance on harvesters, tractors, plows, and other large farm machinery where downtime added cost.</li>
-                  <li>Used creativity and rapid improvisation with off-the-shelf components to overcome delays and setbacks.</li>
-                  <li>Worked long hours under stringent time constraints while maintaining a safe and efficient work environment.</li>
-                </ul>
-              </div>
-            </article>
-          </section>
-
-          <section class="section" id="education">
-            <div class="section-heading"><h2>Education</h2><span class="section-count">02 — Learning</span></div>
-            <article class="entry">
-              <div class="date"><span>2018</span><span>University Park, Pennsylvania</span></div>
-              <div><h3>B.S. Mechanical Engineering</h3><p class="subhead">The Pennsylvania State University</p><p>Final GPA: 3.57</p></div>
-            </article>
-          </section>
-
-          <section class="section" id="skills">
-            <div class="section-heading"><h2>Skills</h2><span class="section-count">03 — What I do</span></div>
-            <div class="skills" aria-label="Skills">
-              <span class="skill">Microsoft Office</span>
-              <span class="skill">ANSYS Structural</span>
-              <span class="skill">ANSYS Fluent</span>
-              <span class="skill">PTC Creo</span>
-              <span class="skill">NX</span>
-              <span class="skill">Creo-View</span>
-              <span class="skill">MATLAB</span>
-              <span class="skill">SolidWorks</span>
-              <span class="skill">Teamcenter</span>
-              <span class="skill">PDMLink</span>
-              <span class="skill">SAP</span>
-              <span class="skill">B2 German Language</span>
-            </div>
-          </section>
-
-          <section class="section" id="additional">
-            <div class="section-heading"><h2>Additional</h2><span class="section-count">04 — Beyond the role</span></div>
-            <p class="summary-copy">Optional: projects, publications, volunteer work, awards, or interests that add useful context to your professional story.</p>
-          </section>
+          <div class="game-list" aria-label="Lawn games provided">
+            <div class="game"><span><span class="game-symbol" aria-hidden="true">✳</span>Jenga</span></div>
+            <div class="game"><span><span class="game-symbol" aria-hidden="true">✳</span>Corn Hole</span></div>
+          </div>
         </div>
-      </div>
+      </section>
     </main>
 
-    <footer><span>© 2026 Bradin Heimbach</span><button class="print-link" onclick="window.print()">Print / save as PDF ↗</button></footer>
+    <footer id="location">
+      <span>Looking forward to celebrating with you at Camp Lotus.</span>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Camp+Lotus%2C+California" target="_blank" rel="noopener noreferrer">Find Camp Lotus ↗</a>
+    </footer>
   </div>
 </body>
 </html>
