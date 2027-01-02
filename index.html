@@ -201,6 +201,19 @@
         border-top: 1px solid var(--line);
       }
 
+      .day-section {
+        border-top: 1px solid var(--line);
+      }
+
+      .day-section .schedule-section {
+        border-top: 0;
+      }
+
+      .day-section .games-section {
+        border-top: 0;
+        padding-top: 24px;
+      }
+
       .section-heading {
         margin-bottom: 32px;
         font-size: clamp(2.3rem, 4vw, 3.5rem);
@@ -291,9 +304,65 @@
       }
 
       .faq-section,
-      .registry-section {
+      .registry-section,
+      .playlist-section {
         padding: 64px 0 76px;
         border-top: 1px solid var(--line);
+      }
+
+      .playlist-content {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 48px;
+        padding: 30px;
+        border: 1px solid var(--line);
+        background: var(--white);
+      }
+
+      .playlist-copy {
+        max-width: 560px;
+        margin-bottom: 20px;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      .playlist-link {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 20px;
+        background: var(--green-dark);
+        color: var(--white);
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .playlist-link:hover,
+      .playlist-link:focus-visible {
+        background: var(--green);
+      }
+
+      .playlist-qr {
+        display: grid;
+        justify-items: center;
+        gap: 10px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.75rem;
+        text-align: center;
+      }
+
+      .playlist-qr img {
+        display: block;
+        width: 176px;
+        height: 176px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        background: #fff;
       }
 
       .faq-list {
@@ -526,6 +595,7 @@
 
         .faq-section,
         .registry-section,
+        .playlist-section,
         .things-section {
           padding: 48px 0 58px;
         }
@@ -543,6 +613,18 @@
         }
 
         .registry-qr {
+          justify-items: start;
+          text-align: left;
+        }
+
+        .playlist-content {
+          grid-template-columns: 1fr;
+          justify-items: start;
+          gap: 28px;
+          padding: 22px;
+        }
+
+        .playlist-qr {
           justify-items: start;
           text-align: left;
         }
@@ -604,6 +686,7 @@
         <a href="#schedule">The day</a>
         <a href="#games">Lawn games</a>
         <a href="#questions">Q&amp;A</a>
+        <a href="#playlist">Playlist</a>
         <a href="#registry">Registry</a>
         <a href="#things-to-do">Things to do</a>
       </nav>
@@ -622,7 +705,7 @@
         <div class="hero-copy">
           <p class="eyebrow">A little gathering, a lot to celebrate</p>
           <h1 id="page-title">April<br>24</h1>
-          <p class="hero-subtitle">Come celebrate with us at Camp Lotus.</p>
+          <p class="hero-subtitle">April 24th, Please join us for an afternoon reception with friends and family at Camp Lotus.</p>
           <a
             class="venue-link"
             href="https://maps.google.com/?q=Camp+Lotus,+CA"
@@ -643,68 +726,70 @@
         >
       </section>
 
-      <section class="schedule-section page-shell" id="schedule" aria-labelledby="schedule-title">
-        <div class="section-rule">The good stuff</div>
-        <h2 class="section-heading" id="schedule-title">A day to enjoy</h2>
-        <div class="schedule">
-          <article class="schedule-item">
-            <time class="schedule-time">3:00 pm</time>
-            <p class="schedule-label">Festivities kick off</p>
-          </article>
-          <article class="schedule-item">
-            <time class="schedule-time">3:30 pm</time>
-            <p class="schedule-label">Food</p>
-          </article>
-          <article class="schedule-item">
-            <time class="schedule-time">5:30 pm</time>
-            <p class="schedule-label">Desserts</p>
-          </article>
-        </div>
-      </section>
+      <div class="day-section page-shell">
+        <section class="schedule-section" id="schedule" aria-labelledby="schedule-title">
+          <div class="section-rule">Outline of the Day</div>
+          <h2 class="section-heading" id="schedule-title">A day to enjoy</h2>
+          <div class="schedule">
+            <article class="schedule-item">
+              <time class="schedule-time">3:00 pm</time>
+              <p class="schedule-label">Festivities kick off</p>
+            </article>
+            <article class="schedule-item">
+              <time class="schedule-time">3:30 pm</time>
+              <p class="schedule-label">Food</p>
+            </article>
+            <article class="schedule-item">
+              <time class="schedule-time">5:30 pm</time>
+              <p class="schedule-label">Desserts</p>
+            </article>
+          </div>
+        </section>
 
-      <section class="games-section page-shell" id="games" aria-label="Lawn games">
-        <div>
-          <div class="section-rule">Lawn Games</div>
-          <p class="games-intro">A little friendly competition is part of the fun. We’ll have these ready to play.</p>
-        </div>
-        <div class="games-list">
-          <article class="game-card">
-            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M13 37h22v5H13zM15 30h18v5H15zM17 23h14v5H17zM19 16h10v5H19zM21 9h6v5h-6z" fill="currentColor"/>
-              <path d="M15 32h18M17 25h14M19 18h10M22 9v5M26 16v5M22 23v5M26 30v5M22 37v5" stroke="#fffdf8" stroke-width="1.3"/>
-            </svg>
-            <h3>Jenga</h3>
-          </article>
-          <article class="game-card">
-            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="m11 19 23-6 5 20-23 6-5-20Z" fill="currentColor"/>
-              <path d="m14 21 17-4 3 12-17 4-3-12Z" fill="#fffdf8"/>
-              <circle cx="23" cy="26" r="2" fill="currentColor"/>
-              <path d="M8 13h6M34 8h6M9 34h3" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
-            </svg>
-            <h3>Corn Hole</h3>
-          </article>
-          <article class="game-card">
-            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M13 22h22l-2 17H15l-2-17Z" fill="currentColor"/>
-              <path d="M17 22c0-4 3-7 7-7s7 3 7 7" stroke="currentColor" stroke-width="2"/>
-              <path d="M20 29h8M24 25v8" stroke="#fffdf8" stroke-linecap="round" stroke-width="1.5"/>
-              <circle cx="35" cy="12" r="4" fill="#c96e52"/>
-              <path d="M30 13c-2 1-3 2-4 4" stroke="#c96e52" stroke-linecap="round" stroke-width="1.5"/>
-            </svg>
-            <h3>KanJam</h3>
-          </article>
-          <article class="game-card">
-            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M8 34c7-8 13-13 20-19M12 39c8-8 15-14 24-20" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
-              <circle cx="14" cy="17" r="5" fill="#c96e52"/>
-              <circle cx="32" cy="32" r="7" fill="currentColor"/>
-              <circle cx="22" cy="23" r="3" fill="#dce3d6" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            <h3>Bocce</h3>
-          </article>
-        </div>
-      </section>
+        <section class="games-section" id="games" aria-label="Lawn games">
+          <div>
+            <div class="section-rule">Lawn Games</div>
+            <p class="games-intro">A little friendly competition is part of the fun. We’ll have these ready to play.</p>
+          </div>
+          <div class="games-list">
+            <article class="game-card">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M13 37h22v5H13zM15 30h18v5H15zM17 23h14v5H17zM19 16h10v5H19zM21 9h6v5h-6z" fill="currentColor"/>
+                <path d="M15 32h18M17 25h14M19 18h10M22 9v5M26 16v5M22 23v5M26 30v5M22 37v5" stroke="#fffdf8" stroke-width="1.3"/>
+              </svg>
+              <h3>Jenga</h3>
+            </article>
+            <article class="game-card">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="m11 19 23-6 5 20-23 6-5-20Z" fill="currentColor"/>
+                <path d="m14 21 17-4 3 12-17 4-3-12Z" fill="#fffdf8"/>
+                <circle cx="23" cy="26" r="2" fill="currentColor"/>
+                <path d="M8 13h6M34 8h6M9 34h3" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+              </svg>
+              <h3>Corn Hole</h3>
+            </article>
+            <article class="game-card">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M13 22h22l-2 17H15l-2-17Z" fill="currentColor"/>
+                <path d="M17 22c0-4 3-7 7-7s7 3 7 7" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 29h8M24 25v8" stroke="#fffdf8" stroke-linecap="round" stroke-width="1.5"/>
+                <circle cx="35" cy="12" r="4" fill="#c96e52"/>
+                <path d="M30 13c-2 1-3 2-4 4" stroke="#c96e52" stroke-linecap="round" stroke-width="1.5"/>
+              </svg>
+              <h3>KanJam</h3>
+            </article>
+            <article class="game-card">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M8 34c7-8 13-13 20-19M12 39c8-8 15-14 24-20" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+                <circle cx="14" cy="17" r="5" fill="#c96e52"/>
+                <circle cx="32" cy="32" r="7" fill="currentColor"/>
+                <circle cx="22" cy="23" r="3" fill="#dce3d6" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <h3>Bocce</h3>
+            </article>
+          </div>
+        </section>
+      </div>
 
       <section class="faq-section page-shell" id="questions" aria-labelledby="questions-title">
         <div class="section-rule">A few helpful details</div>
@@ -720,8 +805,40 @@
           </article>
           <article class="faq-item">
             <h3>Can I take pictures?</h3>
-            <p>No, we do not want you to take pictures. We have a professional photographer who will be documenting our special day.</p>
+            <p>We will have a professional photographer who will be documenting our special day. However, you are more than welcome to take your own pictures as well.</p>
           </article>
+        </div>
+      </section>
+
+      <section class="playlist-section page-shell" id="playlist" aria-labelledby="playlist-title">
+        <div class="section-rule">Set the soundtrack</div>
+        <div class="playlist-content">
+          <div>
+            <h2 class="section-heading" id="playlist-title">Add a Song</h2>
+            <p class="playlist-copy">Help us build the shared wedding playlist. Add a song that makes you want to sing, dance, or celebrate with us, and scan the QR code or use the link below.</p>
+            <a
+              class="playlist-link"
+              href="https://youtu.be/Aq5WXmQQooo?si=tFZr8ltBO4l4lzL7"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Open the shared playlist</a>
+          </div>
+          <figure class="playlist-qr">
+            <a
+              href="https://youtu.be/Aq5WXmQQooo?si=tFZr8ltBO4l4lzL7"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the shared wedding playlist"
+            >
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;data=https%3A%2F%2Fyoutu.be%2FAq5WXmQQooo%3Fsi%3DtFZr8ltBO4l4lzL7"
+                alt="QR code linking to the shared wedding playlist"
+                width="176"
+                height="176"
+              >
+            </a>
+            <figcaption>Scan to add a song</figcaption>
+          </figure>
         </div>
       </section>
 
